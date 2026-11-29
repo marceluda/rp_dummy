@@ -5,6 +5,12 @@ Based in [Scope App v0.95](https://github.com/RedPitaya/RedPitaya/tree/release-v
 of community applications for Red Pitaya Project.
 
 
+Version 0.1.1 (2026-11-27, see [CHANGELOG.md](CHANGELOG.md)): the calibration of the board is read from the EEPROM in
+every format (old 0.9x layout and the universal formats 5 / 6 of the OS 2.x), with the ADC offset subtracted as the
+official library and a separate offset for the LV range. For Ecosystem 2.0 see
+[rp_dummy2](https://github.com/marceluda/rp_dummy2).
+
+
 # Begin a new project
 
 To start a new project you just need to run the new_project.py script. This script reads

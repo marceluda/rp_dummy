@@ -359,11 +359,10 @@ int rp_app_init(void)
 {
     fprintf(stderr, "Loading scope (with dummy extensions) version %s-%s.\n", VERSION_STR, REVISION_STR);
 
-    rp_default_calib_params(&rp_main_calib_params);
-    if(rp_read_calib_params(&rp_main_calib_params) < 0) {
-        fprintf(stderr, "rp_read_calib_params() failed, using default"
-                " parameters\n");
-    }
+    /* 2026-11-27 (calib.c of lock_in+pid 2.2.18): decodes the old (0.9x, format 1) and the universal (5 / 6) formats
+     * of the EEPROM; without a valid calibration it fills nominal values (1 V / 20 V) and says so on stderr (one line
+     * "Calibration: ..." in any case) */
+    rp_read_calib_params(&rp_main_calib_params);
 
     TRACE("LOLO(rp_app_init): Now: rp_osc_worker_init\n");
 

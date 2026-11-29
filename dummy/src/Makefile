@@ -4,7 +4,8 @@ RM=rm
 OBJECTS=main.o fpga.o worker.o calib.o fpga_awg.o generate.o fpga_pid.o pid.o fpga_dummy.o dummy.o
 
 CFLAGS+= -Wall -Werror -g -fPIC $(INCLUDE)
-LDFLAGS=-shared
+# -lm: calib.c (fmin, floor) and the conversions of worker.c / fpga.c (2026-11-27)
+LDFLAGS=-shared -lm
 
 CONTROLLER     = ../controllerhf.so
 CONTROLLER_DBG = ../controllerhf_dbg.so
